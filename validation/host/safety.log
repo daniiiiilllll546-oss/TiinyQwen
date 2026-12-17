@@ -1,0 +1,18 @@
+++ mktemp -d
++ tmp=/tmp/tmp.sHntpScnsv
++ trap 'rm -rf "$tmp"' EXIT
++ ASAN_OPTIONS=detect_leaks=1:halt_on_error=1
++ UBSAN_OPTIONS=halt_on_error=1
++ SAMPLES=/tmp/tmp.sHntpScnsv/tail.csv
++ TAIL_ONLY=1
++ build/asan/audit-host
++ grep 'scalar max_abs_error='
+Q2_0_routed_B8 scalar max_abs_error=0
+Q2_0_routed_B4 scalar max_abs_error=0
+Q4_0_shared_B8 scalar max_abs_error=0
+Q4_0_shared_B4 scalar max_abs_error=0
+Q8_0_shared_B8 scalar max_abs_error=0
+Q8_0_shared_B4 scalar max_abs_error=0
+++ wc -l
++ test 607 -eq 607
++ rm -rf /tmp/tmp.sHntpScnsv

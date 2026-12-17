@@ -1,0 +1,9 @@
++ grep -rnE 'TODO|FIXME|XXX|stub|placeholder|not implemented' src/ tools/
+src/cache/hybrid_radix_cache.cpp:64:        std::string path = dir + "/turn-XXXXXX";
++ grep -n mkostemp src/cache/hybrid_radix_cache.cpp
+65:        fd = mkostemp(path.data(), O_DIRECT | O_CLOEXEC);
++ grep -m1 'FLAGS = ' build/asan/build.ninja
+  FLAGS = -Og -g1 -std=c++20 -fno-rtti -Wall -Wextra -Wpedantic -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer -fno-pie -fopenmp-simd
++ grep -m1 UNDEBUG build/release/build.ninja
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fno-rtti -Wall -Wextra -Wpedantic -UNDEBUG
++ set +x

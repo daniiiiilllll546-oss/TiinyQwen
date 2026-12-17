@@ -1,0 +1,21 @@
+# Build products
+bin/
+build/
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+
+# Generated logs and local benchmark runs
+*.log
+/tiiny-*/
+/local-audit.log
+/local-metrics.md
+/validation/host/samples.csv
+/validation/cache/smoke.csv
+/validation/cache/smoke.txt
+
+# Distribution archives
+*.zip
+*.tar.gz

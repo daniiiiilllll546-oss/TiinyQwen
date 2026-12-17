@@ -1,0 +1,115 @@
++ ctest --preset release -V
+UpdateCTestConfiguration  from :./DartConfiguration.tcl
+Test project ./build/release
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+      Start  1: v21
+
+1: Test command: ./build/release/test_v21
+1: Working Directory: ./build/release
+1: Test timeout computed to be: 10000000
+1: FLy 4 vs greedy 1, rollback, adaptive width, effort aliases, QSA 16Q/2KV x 256 top512 + partial PASS
+ 1/11 Test  #1: v21 ..............................   Passed    0.19 sec
+test 2
+      Start  2: ple_hashing_and_conv
+
+2: Test command: ./build/release/test_ple_hashing_and_conv
+2: Working Directory: ./build/release
+2: Test timeout computed to be: 10000000
+ 2/11 Test  #2: ple_hashing_and_conv .............   Passed    0.03 sec
+test 3
+      Start  3: hc_folding_invariance
+
+3: Test command: ./build/release/test_hc_folding_invariance
+3: Working Directory: ./build/release
+3: Test timeout computed to be: 10000000
+3: H=2048 FP32 peak=15626.8652 rel_l2=1.5896962e-08
+3: H=2048 FP16 peak=15624.0000 rel_l2=0.00015474545
+3: H=2560 FP32 peak=15626.4336 rel_l2=6.15533e-09
+3: H=2560 FP16 peak=15624.0000 rel_l2=0.00022121099
+ 3/11 Test  #3: hc_folding_invariance ............   Passed    0.02 sec
+test 4
+      Start  4: qsa_indexer_and_ring16
+
+4: Test command: ./build/release/test_qsa_indexer_and_ring16
+4: Working Directory: ./build/release
+4: Test timeout computed to be: 10000000
+4: QSA 2048 scalar comparisons max_abs_error=4.76837158e-07
+ 4/11 Test  #4: qsa_indexer_and_ring16 ...........   Passed    0.20 sec
+test 5
+      Start  5: candidate_selector
+
+5: Test command: ./build/release/test_candidate_selector
+5: Working Directory: ./build/release
+5: Test timeout computed to be: 10000000
+5: CandidateSelector 1000/1000 exact, median 140.805 us
+ 5/11 Test  #5: candidate_selector ...............   Passed    4.37 sec
+test 6
+      Start  6: gdn_rollback_ring
+
+6: Test command: ./build/release/test_gdn_rollback_ring
+6: Working Directory: ./build/release
+6: Test timeout computed to be: 10000000
+ 6/11 Test  #6: gdn_rollback_ring ................   Passed    0.01 sec
+test 7
+      Start  7: hybrid_radix_cache
+
+7: Test command: ./build/release/test_hybrid_radix_cache
+7: Working Directory: ./build/release
+7: Test timeout computed to be: 10000000
+7: L3 O_DIRECT transactions via io_uring 0, synchronous fallback 5
+ 7/11 Test  #7: hybrid_radix_cache ...............   Passed    0.04 sec
+test 8
+      Start  8: cpu_tail_q2_q4
+
+8: Test command: ./build/release/test_cpu_tail_q2_q4
+8: Working Directory: ./build/release
+8: Test timeout computed to be: 10000000
+ 8/11 Test  #8: cpu_tail_q2_q4 ...................   Passed    0.04 sec
+test 9
+      Start  9: speculative_bit_identity
+
+9: Test command: ./build/release/test_speculative_bit_identity
+9: Working Directory: ./build/release
+9: Test timeout computed to be: 10000000
+9: 128 tokens, T=0.00: 12/12 traces, GDN, PLE and QSA states bit-identical after L3 restore
+9: 128 tokens, T=0.65: 12/12 traces, GDN, PLE and QSA states bit-identical after L3 restore
+ 9/11 Test  #9: speculative_bit_identity .........   Passed    1.31 sec
+test 10
+      Start 10: hyper_connection
+
+10: Test command: ./build/release/audit-hc
+10: Working Directory: ./build/release
+10: Test timeout computed to be: 10000000
+10: HC H=2048 B=1 max_abs_error=0
+10: HC H=2048 B=4 max_abs_error=0
+10: HC H=2048 B=8 max_abs_error=0
+10: HC H=2560 B=1 max_abs_error=0
+10: HC H=2560 B=4 max_abs_error=0
+10: HC H=2560 B=8 max_abs_error=0
+10/11 Test #10: hyper_connection .................   Passed    0.17 sec
+test 11
+      Start 11: q8_projection
+
+11: Test command: ./build/release/audit-host
+11: Working Directory: ./build/release
+11: Environment variables: 
+11:  SAMPLES=/dev/null
+11:  Q8_CHECK=1
+11: Test timeout computed to be: 10000000
+11: compute CPU set: 0 1 2
+11: steady_clock ns, nearest rank, latency and rate percentiles independent
+11: warmups: selector 10, QSA 3, each matvec 3. Random inputs excluded.
+11: QSA: 10 layers x 65536 x 128 FP8. No DMA. Matvec: 640x2560, one packed matrix per call, adaptive workers. Q2 random expert of 512, Q4 same shared matrix.
+11: Q8_0_shared_B8 scalar max_abs_error=0
+11: Q8_0_shared_B4 scalar max_abs_error=0
+11/11 Test #11: q8_projection ....................   Passed    0.26 sec
+
+100% tests passed out of 11
+
+Total Test time (real) =   6.64 sec

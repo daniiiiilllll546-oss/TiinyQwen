@@ -1,0 +1,50 @@
++ python tools/fold_hc_scales.py --self-test
+Q8_0 row roundtrip within half a quantization step PASS
+FP16 PLE B=1 relative L2 0.000208647
+FP16 PLE B=4 relative L2 0.000199845
+FP16 PLE B=8 relative L2 0.00020123
++ python tools/onnx_export/verify.py
+onnxruntime 1.32.0 CPUExecutionProvider
+H=2048 B=1 alpha=0.0625 eps=3.90625e-09
+ple single_fp16_rel_l2=0.000206160768613 nearest_fp16_floor=0.000206160764205
+  FP16 peak=3.794921875 ulp=0.001953125 max_abs_error=0.000975617841721 rel_l2=0.000206160768613
+  PASS
+rms_ple single_fp16_rel_l2=8.03788870111e-05 nearest_fp16_floor=8.03595416228e-05
+  FP16 peak=15624 ulp=8 max_abs_error=1.30311852193 rel_l2=8.03788870111e-05
+  PASS
+H=2048 B=4 alpha=0.0625 eps=3.90625e-09
+ple single_fp16_rel_l2=0.000207831651273 nearest_fp16_floor=0.000207831650156
+  FP16 peak=4.9140625 ulp=0.00390625 max_abs_error=0.00157918108565 rel_l2=0.000207831651273
+  PASS
+rms_ple single_fp16_rel_l2=8.04070537895e-05 nearest_fp16_floor=8.03840669107e-05
+  FP16 peak=15624 ulp=8 max_abs_error=1.30320875311 rel_l2=8.04070537895e-05
+  PASS
+H=2048 B=8 alpha=0.0625 eps=3.90625e-09
+ple single_fp16_rel_l2=0.000207271654804 nearest_fp16_floor=0.000207271652312
+  FP16 peak=4.9921875 ulp=0.00390625 max_abs_error=0.00159377600071 rel_l2=0.000207271654804
+  PASS
+rms_ple single_fp16_rel_l2=8.03671357129e-05 nearest_fp16_floor=8.03465952377e-05
+  FP16 peak=15624 ulp=8 max_abs_error=1.30327483931 rel_l2=8.03671357129e-05
+  PASS
+H=2560 B=1 alpha=0.0625 eps=3.90625e-09
+ple single_fp16_rel_l2=0.000207595944524 nearest_fp16_floor=0.000207595944524
+  FP16 peak=3.7734375 ulp=0.001953125 max_abs_error=0.000974696740585 rel_l2=0.000207595944524
+  PASS
+rms_ple single_fp16_rel_l2=7.83995179874e-05 nearest_fp16_floor=7.83666752254e-05
+  FP16 peak=15624 ulp=8 max_abs_error=1.34433223915 rel_l2=7.83995179874e-05
+  PASS
+H=2560 B=4 alpha=0.0625 eps=3.90625e-09
+ple single_fp16_rel_l2=0.000207897852438 nearest_fp16_floor=0.000207897851016
+  FP16 peak=4.9921875 ulp=0.00390625 max_abs_error=0.00171780871664 rel_l2=0.000207897852438
+  PASS
+rms_ple single_fp16_rel_l2=7.839126291e-05 nearest_fp16_floor=7.83564889233e-05
+  FP16 peak=15624 ulp=8 max_abs_error=1.3444402052 rel_l2=7.839126291e-05
+  PASS
+H=2560 B=8 alpha=0.0625 eps=3.90625e-09
+ple single_fp16_rel_l2=0.000207282883843 nearest_fp16_floor=0.000207282883267
+  FP16 peak=4.67578125 ulp=0.00390625 max_abs_error=0.00180261064259 rel_l2=0.000207282883843
+  PASS
+rms_ple single_fp16_rel_l2=7.83351104558e-05 nearest_fp16_floor=7.83016390102e-05
+  FP16 peak=15624 ulp=8 max_abs_error=1.34452939835 rel_l2=7.83351104558e-05
+  PASS
+PASS standalone PLE and folded RMSNorm + PLE, single FP16 output

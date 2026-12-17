@@ -1,0 +1,13 @@
+{
+  "config": "config.json",
+  "tokenizer": "tiktoken.model",
+  "context": 262144,
+  "verify": "qwen4_moe_trunk.hmm",
+  "ple": "host/ple",
+  "q_norm": "host/q_norm.bin",
+  "k_norm": "host/k_norm.bin",
+  "draft_config": "draft/config.json",
+  "drafter": "qwen4_moe_dflash2.hmm",
+  "pred": "draft/pred.bf16",
+  "succ": "draft/succ.bf16"
+}

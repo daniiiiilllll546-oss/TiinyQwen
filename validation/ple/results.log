@@ -1,0 +1,142 @@
++ stat -f -c filesystem=%T /tmp
+filesystem=overlayfs
++ mkdir -p validation/ple/native
++ for mode in mmap q4 iq4 iq4mmap q8mmap q8
++ build/release/audit-ple 101 validation/ple/mmap.csv mmap
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=mmap prefer_uring=1
+fixture="/tmp/tq-audit-ple-IGSHSE" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=0
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=0 bytes=0 /proc/self/io.read_bytes_delta=0 F_GETFL_O_DIRECT_fds=0 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011482422 p99=0.196232422
+splitmix64_plus_128_row_mmap_gather_us median=132.970 p99=339.972
+mmap_packed_MB/s median=69.308866662 p99=91.717919627
++ build/native/audit-ple 101 validation/ple/native/mmap.csv mmap
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=mmap prefer_uring=1
+fixture="/tmp/tq-audit-ple-m5jcfs" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=0
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=0 bytes=0 /proc/self/io.read_bytes_delta=0 F_GETFL_O_DIRECT_fds=0 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011480469 p99=0.022214844
+splitmix64_plus_128_row_mmap_gather_us median=57.251 p99=378.769
+mmap_packed_MB/s median=160.975354142 p99=191.724396180
++ for mode in mmap q4 iq4 iq4mmap q8mmap q8
++ build/release/audit-ple 101 validation/ple/q4.csv q4
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=q4 prefer_uring=1
+fixture="/tmp/tq-audit-ple-635IaX" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=8
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=12928 bytes=53735424 /proc/self/io.read_bytes_delta=53735424 F_GETFL_O_DIRECT_fds=128 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011750977 p99=0.079846680
+splitmix64_plus_128_row_q4_gather_us median=6978.789 p99=18168.122
+O_DIRECT_pread_returned_MB/s median=76.299770634 p99=122.265456197
++ build/native/audit-ple 101 validation/ple/native/q4.csv q4
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=q4 prefer_uring=1
+fixture="/tmp/tq-audit-ple-yDtWfG" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=8
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=12928 bytes=53735424 /proc/self/io.read_bytes_delta=53735424 F_GETFL_O_DIRECT_fds=128 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011708984 p99=0.112589844
+splitmix64_plus_128_row_q4_gather_us median=8492.779 p99=34106.942
+O_DIRECT_pread_returned_MB/s median=62.601646340 p99=115.227751607
++ for mode in mmap q4 iq4 iq4mmap q8mmap q8
++ build/release/audit-ple 101 validation/ple/iq4.csv iq4
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=iq4 prefer_uring=1
+fixture="/tmp/tq-audit-ple-FcMOI0" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=8
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=12928 bytes=53735424 /proc/self/io.read_bytes_delta=53735424 F_GETFL_O_DIRECT_fds=128 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011763672 p99=0.195208984
+splitmix64_plus_128_row_iq4_gather_us median=7726.413 p99=23194.123
+O_DIRECT_pread_returned_MB/s median=68.916844078 p99=107.307879773
++ build/native/audit-ple 101 validation/ple/native/iq4.csv iq4
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=iq4 prefer_uring=1
+fixture="/tmp/tq-audit-ple-c4vzLk" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=8
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=12928 bytes=53735424 /proc/self/io.read_bytes_delta=53735424 F_GETFL_O_DIRECT_fds=128 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011812500 p99=0.380658203
+splitmix64_plus_128_row_iq4_gather_us median=7441.485 p99=22569.809
+O_DIRECT_pread_returned_MB/s median=71.841135040 p99=109.592223280
++ for mode in mmap q4 iq4 iq4mmap q8mmap q8
++ build/release/audit-ple 101 validation/ple/iq4mmap.csv iq4mmap
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=iq4mmap prefer_uring=1
+fixture="/tmp/tq-audit-ple-LPTuKC" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=0
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=0 bytes=0 /proc/self/io.read_bytes_delta=0 F_GETFL_O_DIRECT_fds=0 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011480469 p99=0.753338867
+splitmix64_plus_128_row_iq4mmap_gather_us median=124.731 p99=5299.170
+mmap_packed_MB/s median=73.887004834 p99=83.187406351
++ build/native/audit-ple 101 validation/ple/native/iq4mmap.csv iq4mmap
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=iq4mmap prefer_uring=1
+fixture="/tmp/tq-audit-ple-yWDGlc" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=13765 sector_bytes=4096
+peak_concurrent_pread=0
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=72 LRU=0
+pread calls=0 bytes=0 /proc/self/io.read_bytes_delta=0 F_GETFL_O_DIRECT_fds=0 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011481445 p99=0.101113281
+splitmix64_plus_128_row_iq4mmap_gather_us median=59.346 p99=293.573
+mmap_packed_MB/s median=155.292690325 p99=186.076562752
++ for mode in mmap q4 iq4 iq4mmap q8mmap q8
++ build/release/audit-ple 101 validation/ple/q8mmap.csv q8mmap
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=q8mmap prefer_uring=1
+fixture="/tmp/tq-audit-ple-zBI3RZ" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=14000 sector_bytes=4096
+peak_concurrent_pread=0
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=136 LRU=0
+pread calls=0 bytes=0 /proc/self/io.read_bytes_delta=0 F_GETFL_O_DIRECT_fds=0 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011490234 p99=0.188169922
+splitmix64_plus_128_row_q8mmap_gather_us median=159.075 p99=1542.781
+mmap_packed_MB/s median=109.432657551 p99=167.705513434
++ build/native/audit-ple 101 validation/ple/native/q8mmap.csv q8mmap
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=q8mmap prefer_uring=1
+fixture="/tmp/tq-audit-ple-ThUUOx" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=14000 sector_bytes=4096
+peak_concurrent_pread=0
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=136 LRU=0
+pread calls=0 bytes=0 /proc/self/io.read_bytes_delta=0 F_GETFL_O_DIRECT_fds=0 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011486328 p99=0.100566406
+splitmix64_plus_128_row_q8mmap_gather_us median=63.967 p99=1407.007
+mmap_packed_MB/s median=272.140322354 p99=327.174995771
++ for mode in mmap q4 iq4 iq4mmap q8mmap q8
++ build/release/audit-ple 101 validation/ple/q8.csv q8
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=q8 prefer_uring=1
+fixture="/tmp/tq-audit-ple-KVJMfz" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=14000 sector_bytes=4096
+peak_concurrent_pread=8
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=136 LRU=0
+pread calls=12928 bytes=54657024 /proc/self/io.read_bytes_delta=54657024 F_GETFL_O_DIRECT_fds=128 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011757812 p99=0.411154297
+splitmix64_plus_128_row_q8_gather_us median=8403.421 p99=26187.817
+O_DIRECT_pread_returned_MB/s median=64.826931794 p99=98.543765941
++ build/native/audit-ple 101 validation/ple/native/q8.csv q8
+io_uring_setup(2)=-1 errno=1 (Operation not permitted)
+mode=q8 prefer_uring=1
+fixture="/tmp/tq-audit-ple-JuN40g" sparse shards=128 rows_per_shard=1250028 distinct_written_and_SEEK_DATA_verified_sectors=14000 sector_bytes=4096
+peak_concurrent_pread=8
+measured_batches=101 warmup=5 B=8 heads=16 rows_per_batch=128 dim=128 row_bytes=136 LRU=0
+pread calls=12928 bytes=54657024 /proc/self/io.read_bytes_delta=54657024 F_GETFL_O_DIRECT_fds=128 decode_checks=PASS
+nearest_rank p50,p99; splitmix averaged per 1024-call batch; checksum=1877245042820675444
+splitmix64_us_per_derivation median=0.011785156 p99=0.173166992
+splitmix64_plus_128_row_q8_gather_us median=9089.070 p99=26099.568
+O_DIRECT_pread_returned_MB/s median=59.035302842 p99=101.739028920
++ set +x

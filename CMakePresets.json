@@ -1,0 +1,91 @@
+{
+  "version": 5,
+  "configurePresets": [
+    {
+      "name": "release",
+      "generator": "Ninja",
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      }
+    },
+    {
+      "name": "asan",
+      "inherits": "release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "CMAKE_CXX_FLAGS_DEBUG": "-Og -g1",
+        "TIINY_SANITIZE": "ON"
+      }
+    },
+    {
+      "name": "m50",
+      "inherits": "release",
+      "cacheVariables": {
+        "TIINY_HOUMO": "ON"
+      },
+      "environment": {
+        "HOUMO_SDK_PATH": "/data/houmo-drv-xh2_v1.4.1",
+        "TCIM_BACKEND": "Xh2HalBackend",
+        "LD_LIBRARY_PATH": "/data/houmo-drv-xh2_v1.4.1/hal/lib:$penv{TCIM_RUNTIME_PATH}/lib:$penv{LD_LIBRARY_PATH}"
+      }
+    },
+    {
+      "name": "native",
+      "inherits": "release",
+      "binaryDir": "${sourceDir}/build/native",
+      "cacheVariables": {
+        "TIINY_NATIVE": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "jobs": 2
+    },
+    {
+      "name": "asan",
+      "configurePreset": "asan",
+      "jobs": 2
+    },
+    {
+      "name": "m50",
+      "configurePreset": "m50",
+      "jobs": 8
+    },
+    {
+      "name": "native",
+      "configurePreset": "native",
+      "jobs": 2
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "asan",
+      "configurePreset": "asan",
+      "environment": {
+        "ASAN_OPTIONS": "detect_leaks=1",
+        "UBSAN_OPTIONS": "halt_on_error=1:print_stacktrace=1"
+      },
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "release",
+      "configurePreset": "release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "native",
+      "configurePreset": "native",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

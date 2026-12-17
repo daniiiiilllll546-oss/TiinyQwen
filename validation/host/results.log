@@ -1,0 +1,95 @@
++ uname -m
+x86_64
++ head -1 /sys/fs/cgroup/cpu.max
+200000 100000
++ grep Cpus_allowed_list /proc/self/status
+Cpus_allowed_list:	0-2
++ grep -m1 '^model name' /proc/cpuinfo
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
++ grep -m1 '^flags' /proc/cpuinfo
+flags		: fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc rep_good nopl xtopology nonstop_tsc cpuid tsc_known_freq pni pclmulqdq ssse3 fma cx16 pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves arat avx512vbmi umip avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid fsrm arch_capabilities
++ echo 'Portable x86 B8 selects SSSE3 if available, otherwise SSE2. Native B8 uses AVX2.'
+Portable x86 B8 selects SSSE3 if available, otherwise SSE2. Native B8 uses AVX2.
++ g++ --version
+g++ (Debian 14.2.0-19) 14.2.0
+Copyright (C) 2024 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
++ for mode in release native
++ grep -m1 'FLAGS = ' build/release/build.ninja
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fno-rtti -Wall -Wextra -Wpedantic -fopenmp-simd
++ grep -E '^TIINY_(NATIVE|AVX2|HOUMO)' build/release/CMakeCache.txt
+TIINY_AVX2:BOOL=OFF
+TIINY_HOUMO:BOOL=OFF
+TIINY_NATIVE:BOOL=OFF
++ ninja -C build/release -t commands audit-host
++ grep bench.cpp
+/usr/bin/c++  -I./. -I./include -isystem ~/.local/lib/python3.12/site-packages/nlohmann_json/include -O3 -DNDEBUG -std=c++20 -fno-rtti -Wall -Wextra -Wpedantic -Wno-subobject-linkage -MD -MT CMakeFiles/audit-host.dir/validation/host/bench.cpp.o -MF CMakeFiles/audit-host.dir/validation/host/bench.cpp.o.d -o CMakeFiles/audit-host.dir/validation/host/bench.cpp.o -c ./validation/host/bench.cpp
+: && /usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/audit-host.dir/link.d CMakeFiles/audit-host.dir/validation/host/bench.cpp.o -o audit-host  libtiinyqwen.a  /usr/lib/x86_64-linux-gnu/libcrypto.so  /usr/lib/x86_64-linux-gnu/libpcre2-8.so  -ldl && :
++ SAMPLES=validation/host/release.csv
++ build/release/audit-host
+compute CPU set: 0 1 2
+steady_clock ns, nearest rank, latency and rate percentiles independent
+warmups: selector 10, QSA 3, each matvec 3. Random inputs excluded.
+QSA: 10 layers x 65536 x 128 FP8. No DMA. Matvec: 640x2560, one packed matrix per call, adaptive workers. Q2 random expert of 512, Q4 same shared matrix.
+CandidateSelector_v248320_rank256_top16_steps7 n=1001 bytes=0 median_us=152.577 p99_us=620.955
+QSA_262144_local0_FP8_scan_top512_delta_plan n=101 bytes=83886080 median_ms=94.101990 p99_ms=440.192816 median_GB/s=0.891437896 p99_GB/s=1.933537239
+Q2_0_routed_B8 scalar max_abs_error=0
+Q2_0_routed_B4 scalar max_abs_error=0
+Q2_0_routed_B4 n=101 bytes=460800 median_ms=0.733219 p99_ms=3.608917 median_GB/s=0.628461619 p99_GB/s=1.231318457
+Q2_0_routed_B8 n=101 bytes=460800 median_ms=1.163673 p99_ms=5.335958 median_GB/s=0.395987533 p99_GB/s=0.940671167
+Q4_0_shared_B8 scalar max_abs_error=0
+Q4_0_shared_B4 scalar max_abs_error=0
+Q4_0_shared_B4 n=101 bytes=921600 median_ms=1.049265 p99_ms=2.853165 median_GB/s=0.878329116 p99_GB/s=2.064807533
+Q4_0_shared_B8 n=101 bytes=921600 median_ms=1.530969 p99_ms=3.481358 median_GB/s=0.601971692 p99_GB/s=1.667191282
+Q8_0_shared_B8 scalar max_abs_error=0
+Q8_0_shared_B4 scalar max_abs_error=0
+Q8_0_shared_B4 n=101 bytes=1740800 median_ms=1.873079 p99_ms=5.450809 median_GB/s=0.929378846 p99_GB/s=2.384847015
+Q8_0_shared_B8 n=101 bytes=1740800 median_ms=2.170117 p99_ms=6.436466 median_GB/s=0.802168731 p99_GB/s=1.890070183
++ build/release/audit-hc validation/host/hc-release.csv
+HC H=2048 B=1 max_abs_error=0
+HC H=2048 B=4 max_abs_error=0
+HC H=2048 B=8 max_abs_error=0
+HC H=2560 B=1 max_abs_error=0
+HC H=2560 B=4 max_abs_error=0
+HC H=2560 B=8 max_abs_error=0
++ for mode in release native
++ grep -m1 'FLAGS = ' build/native/build.ninja
+  FLAGS = -O3 -DNDEBUG -std=c++20 -fno-rtti -Wall -Wextra -Wpedantic -march=native -fopenmp-simd
++ grep -E '^TIINY_(NATIVE|AVX2|HOUMO)' build/native/CMakeCache.txt
+TIINY_AVX2:BOOL=OFF
+TIINY_HOUMO:BOOL=OFF
+TIINY_NATIVE:BOOL=ON
++ ninja -C build/native -t commands audit-host
++ grep bench.cpp
+/usr/bin/c++  -I./. -I./include -isystem ~/.local/lib/python3.12/site-packages/nlohmann_json/include -O3 -DNDEBUG -std=c++20 -fno-rtti -Wall -Wextra -Wpedantic -march=native -Wno-subobject-linkage -MD -MT CMakeFiles/audit-host.dir/validation/host/bench.cpp.o -MF CMakeFiles/audit-host.dir/validation/host/bench.cpp.o.d -o CMakeFiles/audit-host.dir/validation/host/bench.cpp.o -c ./validation/host/bench.cpp
+: && /usr/bin/c++ -O3 -DNDEBUG -Wl,--dependency-file=CMakeFiles/audit-host.dir/link.d CMakeFiles/audit-host.dir/validation/host/bench.cpp.o -o audit-host  libtiinyqwen.a  /usr/lib/x86_64-linux-gnu/libcrypto.so  /usr/lib/x86_64-linux-gnu/libpcre2-8.so  -ldl && :
++ SAMPLES=validation/host/native.csv
++ build/native/audit-host
+compute CPU set: 0 1 2
+steady_clock ns, nearest rank, latency and rate percentiles independent
+warmups: selector 10, QSA 3, each matvec 3. Random inputs excluded.
+QSA: 10 layers x 65536 x 128 FP8. No DMA. Matvec: 640x2560, one packed matrix per call, adaptive workers. Q2 random expert of 512, Q4 same shared matrix.
+CandidateSelector_v248320_rank256_top16_steps7 n=1001 bytes=0 median_us=97.053 p99_us=1983.378
+QSA_262144_local0_FP8_scan_top512_delta_plan n=101 bytes=83886080 median_ms=52.240764 p99_ms=172.698248 median_GB/s=1.605759058 p99_GB/s=3.826969640
+Q2_0_routed_B8 scalar max_abs_error=0
+Q2_0_routed_B4 scalar max_abs_error=0
+Q2_0_routed_B4 n=101 bytes=460800 median_ms=0.447559 p99_ms=1.610959 median_GB/s=1.029584926 p99_GB/s=1.733171350
+Q2_0_routed_B8 n=101 bytes=460800 median_ms=0.714772 p99_ms=1.956208 median_GB/s=0.644681101 p99_GB/s=1.339569931
+Q4_0_shared_B8 scalar max_abs_error=0
+Q4_0_shared_B4 scalar max_abs_error=0
+Q4_0_shared_B4 n=101 bytes=921600 median_ms=0.494484 p99_ms=2.585315 median_GB/s=1.863761011 p99_GB/s=3.186171132
+Q4_0_shared_B8 n=101 bytes=921600 median_ms=0.536260 p99_ms=3.977475 median_GB/s=1.718569351 p99_GB/s=3.080852316
+Q8_0_shared_B8 scalar max_abs_error=0
+Q8_0_shared_B4 scalar max_abs_error=0
+Q8_0_shared_B4 n=101 bytes=1740800 median_ms=0.797647 p99_ms=3.500539 median_GB/s=2.182419040 p99_GB/s=3.134718338
+Q8_0_shared_B8 n=101 bytes=1740800 median_ms=0.871444 p99_ms=4.063055 median_GB/s=1.997603977 p99_GB/s=2.909883541
++ build/native/audit-hc validation/host/hc-native.csv
+HC H=2048 B=1 max_abs_error=1.19209e-07
+HC H=2048 B=4 max_abs_error=1.78814e-07
+HC H=2048 B=8 max_abs_error=2.38419e-07
+HC H=2560 B=1 max_abs_error=1.19209e-07
+HC H=2560 B=4 max_abs_error=2.38419e-07
+HC H=2560 B=8 max_abs_error=2.38419e-07
++ set +x

@@ -1,0 +1,5 @@
++ mode=native
++ flags=(-O3 -std=c++20 -DNDEBUG -fno-rtti -Wno-subobject-linkage)
++ '[' native = native ']'
++ flags+=(-march=native -ffp-contract=off)
++ g++ -O3 -std=c++20 -DNDEBUG -fno-rtti -Wno-subobject-linkage -march=native -ffp-contract=off -I. -Iinclude validation/host/bench.cpp build/native/libtiinyqwen.a -lcrypto -lpcre2-8 -pthread -o build/native/audit-host

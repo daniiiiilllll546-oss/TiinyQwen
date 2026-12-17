@@ -1,0 +1,6 @@
++ cmake --preset asan
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: ./build/asan
++ cmake --build --preset asan
+ninja: no work to do.

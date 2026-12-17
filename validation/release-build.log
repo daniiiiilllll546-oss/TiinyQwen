@@ -1,0 +1,6 @@
++ cmake --preset release
+-- Configuring done (0.0s)
+-- Generating done (0.1s)
+-- Build files have been written to: ./build/release
++ cmake --build --preset release
+ninja: no work to do.

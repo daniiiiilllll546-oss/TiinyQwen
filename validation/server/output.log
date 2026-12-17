@@ -1,0 +1,81 @@
++ bash validation/server/run.sh
+	libasan.so.8 => /lib/x86_64-linux-gnu/libasan.so.8 (0x00007f0988e46000)
+	libubsan.so.1 => /lib/x86_64-linux-gnu/libubsan.so.1 (0x00007f0987df1000)
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1:abort_on_error=1 UBSAN_OPTIONS=halt_on_error=1:print_stacktrace=1
+Prompt labels {'A': 'What is TiinyQwen?', 'B': 'What is the next step?'}
+Service order from response IDs, hit and wait from SSE headers
+mixed clients 0..7 use chat, 8..15 use messages; backlog clients even chat, odd messages
+/v1/chat/completions attempts 8 statuses {200: 8}
+  serial+prompt/client: 1B/2 2B/1 3B/5 4B/6 5A/3 6A/0 7A/4 8A/7
+  hit/wait_ms: 0/0 1/353 1/778 1/1169 0/1492 1/1884 1/2259 1/2643
+/v1/messages attempts 8 statuses {200: 8}
+  serial+prompt/client: 9B/1 10B/2 11B/5 12B/6 13A/4 14A/0 15A/3 16A/7
+  hit/wait_ms: 0/0 1/323 1/833 1/1374 0/1904 1/2421 1/2901 1/3463
+mixed attempts 16 statuses {200: 16}
+  serial+prompt/client: 17A/12 18A/3 19A/4 20A/7 21A/11 22B/1 23B/5 24B/6 25B/9 26B/13 27B/2 28B/10 29B/14 30A/15 31A/0 32A/8
+  hit/wait_ms: 1/0 1/367 1/747 1/1205 1/1580 0/1904 1/2251 1/2540 1/2838 1/3246 1/3562 1/3909 1/4205 0/4591 1/5093 1/5483
+backlog probe: 1 partial POST + 24 synchronized requests, max_queue=16
+backlog attempts 25 statuses {200: 17, 429: 8}
+  serial+prompt/client: 33B/22 34B/1 35B/17 36B/2 37B/5 38B/6 39A/7 40A/4 41A/8 42A/3 43A/11 44A/15 45A/16 46A/19 47B/10 48B/9 49B/21
+  hit/wait_ms: 0/0 1/295 1/606 1/871 1/1161 1/1452 0/1799 1/2114 1/2451 1/2780 1/3129 1/3477 1/3777 1/4088 0/4507 1/4835 1/5171
+alive after load True
+TiinyQwen byte model listening at http://127.0.0.1:33511
+dispatch=1 prefix=4342187992329903008 hit=0 prefix_hits=0 promotions=0 wait_ms=0
+dispatch=2 prefix=4342187992329903008 hit=1 prefix_hits=1 promotions=1 wait_ms=353
+dispatch=3 prefix=4342187992329903008 hit=1 prefix_hits=2 promotions=2 wait_ms=778
+dispatch=4 prefix=4342187992329903008 hit=1 prefix_hits=3 promotions=3 wait_ms=1169
+dispatch=5 prefix=2191442234234357342 hit=0 prefix_hits=3 promotions=0 wait_ms=1492
+dispatch=6 prefix=2191442234234357342 hit=1 prefix_hits=4 promotions=0 wait_ms=1884
+dispatch=7 prefix=2191442234234357342 hit=1 prefix_hits=5 promotions=0 wait_ms=2259
+dispatch=8 prefix=2191442234234357342 hit=1 prefix_hits=6 promotions=0 wait_ms=2643
+dispatch=9 prefix=4342187992329903008 hit=0 prefix_hits=6 promotions=0 wait_ms=0
+dispatch=10 prefix=4342187992329903008 hit=1 prefix_hits=7 promotions=0 wait_ms=323
+dispatch=11 prefix=4342187992329903008 hit=1 prefix_hits=8 promotions=1 wait_ms=833
+dispatch=12 prefix=4342187992329903008 hit=1 prefix_hits=9 promotions=2 wait_ms=1374
+dispatch=13 prefix=2191442234234357342 hit=0 prefix_hits=9 promotions=0 wait_ms=1904
+dispatch=14 prefix=2191442234234357342 hit=1 prefix_hits=10 promotions=0 wait_ms=2421
+dispatch=15 prefix=2191442234234357342 hit=1 prefix_hits=11 promotions=0 wait_ms=2901
+dispatch=16 prefix=2191442234234357342 hit=1 prefix_hits=12 promotions=0 wait_ms=3463
+dispatch=17 prefix=2191442234234357342 hit=1 prefix_hits=13 promotions=0 wait_ms=0
+dispatch=18 prefix=2191442234234357342 hit=1 prefix_hits=14 promotions=1 wait_ms=367
+dispatch=19 prefix=2191442234234357342 hit=1 prefix_hits=15 promotions=2 wait_ms=747
+dispatch=20 prefix=2191442234234357342 hit=1 prefix_hits=16 promotions=3 wait_ms=1205
+dispatch=21 prefix=2191442234234357342 hit=1 prefix_hits=17 promotions=4 wait_ms=1580
+dispatch=22 prefix=4342187992329903008 hit=0 prefix_hits=17 promotions=0 wait_ms=1904
+dispatch=23 prefix=4342187992329903008 hit=1 prefix_hits=18 promotions=0 wait_ms=2251
+dispatch=24 prefix=4342187992329903008 hit=1 prefix_hits=19 promotions=0 wait_ms=2540
+dispatch=25 prefix=4342187992329903008 hit=1 prefix_hits=20 promotions=0 wait_ms=2838
+dispatch=26 prefix=4342187992329903008 hit=1 prefix_hits=21 promotions=1 wait_ms=3246
+dispatch=27 prefix=4342187992329903008 hit=1 prefix_hits=22 promotions=2 wait_ms=3562
+dispatch=28 prefix=4342187992329903008 hit=1 prefix_hits=23 promotions=3 wait_ms=3909
+dispatch=29 prefix=4342187992329903008 hit=1 prefix_hits=24 promotions=4 wait_ms=4205
+dispatch=30 prefix=2191442234234357342 hit=0 prefix_hits=24 promotions=0 wait_ms=4591
+dispatch=31 prefix=2191442234234357342 hit=1 prefix_hits=25 promotions=0 wait_ms=5093
+dispatch=32 prefix=2191442234234357342 hit=1 prefix_hits=26 promotions=0 wait_ms=5483
+dispatch=33 prefix=4342187992329903008 hit=0 prefix_hits=26 promotions=0 wait_ms=0
+dispatch=34 prefix=4342187992329903008 hit=1 prefix_hits=27 promotions=0 wait_ms=295
+dispatch=35 prefix=4342187992329903008 hit=1 prefix_hits=28 promotions=1 wait_ms=606
+dispatch=36 prefix=4342187992329903008 hit=1 prefix_hits=29 promotions=2 wait_ms=871
+dispatch=37 prefix=4342187992329903008 hit=1 prefix_hits=30 promotions=3 wait_ms=1161
+dispatch=38 prefix=4342187992329903008 hit=1 prefix_hits=31 promotions=4 wait_ms=1452
+dispatch=39 prefix=2191442234234357342 hit=0 prefix_hits=31 promotions=0 wait_ms=1799
+dispatch=40 prefix=2191442234234357342 hit=1 prefix_hits=32 promotions=0 wait_ms=2114
+dispatch=41 prefix=2191442234234357342 hit=1 prefix_hits=33 promotions=0 wait_ms=2451
+dispatch=42 prefix=2191442234234357342 hit=1 prefix_hits=34 promotions=0 wait_ms=2780
+dispatch=43 prefix=2191442234234357342 hit=1 prefix_hits=35 promotions=1 wait_ms=3129
+dispatch=44 prefix=2191442234234357342 hit=1 prefix_hits=36 promotions=2 wait_ms=3477
+dispatch=45 prefix=2191442234234357342 hit=1 prefix_hits=37 promotions=3 wait_ms=3777
+dispatch=46 prefix=2191442234234357342 hit=1 prefix_hits=38 promotions=4 wait_ms=4088
+dispatch=47 prefix=4342187992329903008 hit=0 prefix_hits=38 promotions=0 wait_ms=4507
+dispatch=48 prefix=4342187992329903008 hit=1 prefix_hits=39 promotions=0 wait_ms=4835
+dispatch=49 prefix=4342187992329903008 hit=1 prefix_hits=40 promotions=0 wait_ms=5171
+server return code 0
+total attempts 57 valid streams 49 by path {'/v1/chat/completions': 23, '/v1/messages': 26}
+HTTP 429 8 Retry-After headers 8
+connect_timeout 0 prefix_hits 40 of 49
+Maximum consecutive promotions 4
+429 payloads verified {'/v1/chat/completions': 6, '/v1/messages': 2}
+crashes=0 ASan/UBSan diagnostics=0 LSan detected leaks=0
+/v1/chat/completions HTTP 200 normal, immediate close, literal tags, medium/off/false PASS
+/v1/messages HTTP 200 normal, immediate close, literal tags, medium/off/false PASS
+Qwen4 token replay SSE PASS

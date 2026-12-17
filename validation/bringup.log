@@ -1,0 +1,16 @@
++ bash -n tools/tiiny_bench_compare.sh
++ tools/tiiny_bench_compare.sh --dry-run --baseline-url http://127.0.0.1:8000
+x86_64 allowed [0, 1, 2] big [] little [] io_uring False errno 1
+devices [] SDK /data/houmo-drv-xh2_v1.4.1 False hm_smi None
+big taskset -c 0,1,2 ./build/release/audit-host
+all taskset -c 0,1,2 ./build/release/audit-host
+hc taskset -c 0,1,2 ./build/release/audit-hc tiiny-20261217-193410/hc.csv
+mmap taskset -c 0,1,2 ./build/release/audit-ple 101 tiiny-20261217-193410/mmap.csv mmap
+q4 taskset -c 0,1,2 ./build/release/audit-ple 101 tiiny-20261217-193410/q4.csv q4
+q8 taskset -c 0,1,2 ./build/release/audit-ple 101 tiiny-20261217-193410/q8.csv q8
+iq4 taskset -c 0,1,2 ./build/release/audit-ple 101 tiiny-20261217-193410/iq4.csv iq4
+baseline http://127.0.0.1:8000/v1/chat/completions 1500
+baseline http://127.0.0.1:8000/v1/chat/completions 12000
+baseline http://127.0.0.1:8000/v1/chat/completions 47000
+baseline http://127.0.0.1:8000/v1/chat/completions 146000
+dry-run PASS

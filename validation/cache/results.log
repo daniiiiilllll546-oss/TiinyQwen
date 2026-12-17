@@ -1,0 +1,19 @@
++ stat -f -c filesystem=%T validation/cache
+filesystem=overlayfs
++ build/release/audit-cache 101
+backend=MockCpuBackend prefix_tokens=32768 blocks=128 gdn_conv_ple_B=64536576 draft_kv_B=10485760 residual_B=16384 qsa_snapshot_B=10485788 raw_B=85524508 aligned_B=85528576
+clock=steady_clock percentile=nearest-rank warmups_per_tier=3
+L2 stored_B=85528576 VmLck:	       0 kB
+L2_restore n=101 median_ns=16031378 p99_ns=46256353 min_ns=10150879 max_ns=65738768
+L2 full_restore_verifications=104 mismatches=0
+L3_restore n=101 median_ns=289211976 p99_ns=518035799 min_ns=183612889 max_ns=518372573
+L3_insert n=101 median_ns=325450722 p99_ns=681651437 min_ns=213862896 max_ns=1113921179
+L3_insert_plus_restore n=101 median_ns=606493668 p99_ns=1037349828 min_ns=410095842 max_ns=1434906734
+L3 O_DIRECT stored_B=85528576 io_uring_transfers=0 direct_fallback_transfers=208 (includes warmups)
+L3 full_restore_verifications=104 mismatches=0
++ python3 validation/cache/verify.py
+L2 restore median_ms=16.031378 p99_ms=46.256353
+L3 restore median_ms=289.211976 p99_ms=518.035799
+L3 insert median_ms=325.450722 p99_ms=681.651437
+L3 roundtrip median_ms=606.493668 p99_ms=1037.349828
++ set +x

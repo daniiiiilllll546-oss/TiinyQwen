@@ -1,0 +1,4 @@
+default ple ['r_next', 'next_9'] PASS
+default rms_ple ['r_next', 'next_9'] PASS
+opt ple ['r_next', 'next_9', 'r_correction'] PASS
+opt rms_ple ['r_next', 'next_9', 'r_correction'] PASS
